@@ -13,12 +13,11 @@
     "@astrojs/mdx": "^8",
     "@astrojs/rss": "^4.0.19",
     "astro": "^7",
-    "marked": "^16.3.0"
+    "marked": "^18"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "@types/marked": "^5.0.2",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5"
   }

@@ -195,8 +195,8 @@ importers:
         specifier: ^7
         version: 7.4.13(@types/node@25.0.3)(esbuild@0.27.7)(jiti@2.7.0)(yaml@2.9.1)
       marked:
-        specifier: ^16.3.0
-        version: 16.4.2
+        specifier: ^18
+        version: 18.3.0
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.5
@@ -204,9 +204,6 @@ importers:
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
-      '@types/marked':
-        specifier: ^5.0.2
-        version: 5.0.2
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -1149,9 +1146,6 @@ packages:
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
-  '@types/marked@5.0.2':
-    resolution: {integrity: sha512-OucS4KMHhFzhz27KxmWg7J+kIYqyqoW5kdIEI319hqARQQUTqhao3M/F+uFnDXD0Rg72iDDZxZNxq5gvctmLlg==}
-
   '@types/mdast@4.0.4':
     resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
 
@@ -1508,8 +1502,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  marked@16.4.2:
-    resolution: {integrity: sha512-TI3V8YYWvkVf3KJe1dRkpnjs68JUPyEa5vjKrp1XEEJUAOaQc+Qj+L1qWbPd0SJuAdQkFU0h73sXXqwDYxsiDA==}
+  marked@18.3.0:
+    resolution: {integrity: sha512-ed8zmPXlBb3UfGXN5iHMQyMhFpdqLgoV5umUXx/Q1R+FW3q8VpqpyoKUwlENL9appo2UMvNLURDVaT3AMOryGA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -2640,8 +2634,6 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  '@types/marked@5.0.2': {}
-
   '@types/mdast@4.0.4':
     dependencies:
       '@types/unist': 3.0.3
@@ -3058,7 +3050,7 @@ snapshots:
       '@babel/types': 7.29.15
       source-map-js: 1.2.4
 
-  marked@16.4.2: {}
+  marked@18.3.0: {}
 
   mdast-util-to-hast@13.2.1:
     dependencies:
