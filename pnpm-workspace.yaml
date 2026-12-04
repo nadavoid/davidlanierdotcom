@@ -1,0 +1,13 @@
+# pnpm settings. pnpm 11+ reads these from here, not from .npmrc or package.json.
+
+# 7-day cooldown: refuse any package version published less than 7 days ago.
+minimumReleaseAge: 10080
+
+# Install scripts pnpm may run. esbuild runs from its platform packages;
+# sharp is Astro's image service.
+allowBuilds:
+  esbuild: false
+  sharp: true
+
+publicHoistPattern:
+  - '*sharp*'
