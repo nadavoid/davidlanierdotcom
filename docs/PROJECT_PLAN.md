@@ -66,8 +66,8 @@
 - [x] Update DNS - web only
 ## Fast follows
 - [x] RSS plugin (`@astrojs/rss`) — installed
-- [ ] Update node version
-- [ ] Update all packages
+- [x] Update node version
+- [x] Update all packages
 - [ ] Fix RSS smoke test github action ([link](https://github.com/nadavoid/davidlanierdotcom/actions/runs/25999210137/job/76419133772))
 - [ ] Add contact form
 - [ ] Add favicon/logo/branding

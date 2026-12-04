@@ -131,15 +131,26 @@ pnpm update astro@^N    # read docs.astro.build's upgrade guide for N
 
 Points specific to this site:
 
-- **Astro majors** must move with matching `@astrojs/mdx` and `@astrojs/rss`
-  majors. Watch the content layer: `src/content.config.ts` imports `z` from
-  `astro:content`, and the RSS routes call `post.render()` and read
-  `post.slug`. Astro 5 deprecated those in favor of `render(post)` and
-  `post.id`, so a later major may remove them. The post route
-  (`thoughts/[...thought].astro`) uses `import.meta.glob`, not the collection.
-- **`marked`** renders the license markdown in `src/utils/license.ts` (check
-  the terms page after a bump). It ships its own types, so `@types/marked`
-  is a deprecated stub: offer to remove it rather than bump it.
+- **Astro majors** must move with a matching `@astrojs/mdx` major (check its
+  `astro` peer range). Read the upgrade guide at
+  `docs.astro.build/en/guides/upgrade-to/v<N>/`, and also check the major's
+  `engines.node` against `.nvmrc`.
+- **Diff the build against `main`, not just the gate.** A green build has
+  hidden real regressions here. Build `main` in a scratch worktree
+  (`git worktree add <scratchpad>/main-wt main`, then `pnpm install` and
+  `pnpm build` there), and diff `dist/` page by page once hashed asset names
+  are stripped. RSS feeds should be byte-identical. Expect to explain every
+  remaining diff.
+- **`astro.config.mjs` pins two defaults on purpose** (the 5 → 7 run,
+  2026-12-04). `mdx({ gfm: true })`: with Astro 6.4, MDX inherits an unset
+  `markdown.gfm` and stops autolinking bare URLs in `.mdx` posts.
+  `compressHTML: true`: Astro 7's `'jsx'` default strips whitespace between
+  inline elements. Re-check both whenever Astro or MDX moves a major.
+- The post route (`thoughts/[...thought].astro`) uses `import.meta.glob`,
+  not the collection. The RSS routes use the collection (`glob` loader, ids
+  `YYYY/MM/<slug>`). The feeds carry no full post content, and never have.
+- **`marked`** renders the content license in `src/utils/license.ts`. Check
+  that `dist/terms/index.html` is unchanged after a bump.
 - If a major breaks something that can't be resolved quickly, leave it for
   its own PR rather than blocking the rest.
 

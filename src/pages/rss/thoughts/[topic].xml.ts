@@ -26,14 +26,12 @@ export async function GET(context: any) {
 
   const items = await Promise.all(
     filtered.map(async (post) => {
-      const rendered = await post.render();
       const pubDateUtc = noonPacific(post.data.date as Date);
       return {
         title: post.data.title,
         pubDate: pubDateUtc,
         description: post.data.summary,
-        link: `/thoughts/${post.slug}/`,
-        content: rendered?.html ?? undefined,
+        link: `/thoughts/${post.id}/`,
       };
     })
   );
