@@ -2,6 +2,7 @@
   "name": "davidlanierdotcom",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.24.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -20,11 +21,5 @@
     "@types/marked": "^5.0.2",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.12"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp"
-    ]
   }
 }
