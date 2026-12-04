@@ -67,9 +67,9 @@ nvm version-remote "$(cut -d. -f1 .nvmrc)"   # newest release of the pinned majo
 - Install the version locally so that every later gate runs on it:
   `nvm install <N> --reinstall-packages-from=current` (this carries the
   global pnpm over).
-- **Production:** find out where the site builds and whether that host reads
-  `.nvmrc`. This isn't recorded in the repo yet. Ask David once, then record
-  the answer in this skill and in CLAUDE.md.
+- **Production** builds on Cloudflare Pages. Its build settings are in the
+  Cloudflare dashboard, not this repo. After a Node change, check the PR's
+  Pages preview build log to confirm the Node version it used.
 
 ### 1. Pre-flight
 
@@ -189,7 +189,9 @@ pnpm dedupe
 git push -u origin HEAD
 ```
 
-Open a PR against `main` and let CI's RSS smoke test run on it. Then tick
+Open a PR against `main` and let CI's RSS smoke test run on it. Cloudflare
+Pages also builds the branch and comments a preview URL: open it and check
+the same pages as the dev-server look. Then tick
 "Update node version" and "Update all packages" under *Fast follows* in
 `docs/PROJECT_PLAN.md` if this run did them.
 

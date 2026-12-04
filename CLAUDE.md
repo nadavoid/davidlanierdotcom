@@ -32,6 +32,10 @@ pnpm build && grep -q '<rss' dist/rss/thoughts.xml && grep -q '<rss' dist/rss/th
   that version, and CI's `pnpm/action-setup` reads it.
 - **Node** is pinned by `.nvmrc`, which CI reads through `node-version-file`.
   Locally, Node comes from nvm.
+- **Hosting is Cloudflare Pages** (project `davidlanierdotcom`). It builds
+  every branch and posts a preview URL on the PR
+  (`<branch>.davidlanierdotcom.pages.dev`). The build settings and the `SITE`
+  env var live in the Cloudflare dashboard, not in this repo.
 - **pnpm settings live in `pnpm-workspace.yaml`.** pnpm 11+ doesn't read
   settings from `.npmrc` or from `package.json`'s `pnpm` field. The file holds
   the 7-day cooldown (`minimumReleaseAge: 10080`), so pnpm refuses package
