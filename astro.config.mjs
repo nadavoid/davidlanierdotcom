@@ -6,5 +6,7 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   // The `site` option is required by @astrojs/rss. Use the SITE env var in production.
   site: process.env.SITE ?? 'http://localhost:4321',
-  integrations: [mdx()],
+  // GFM explicitly: @astrojs/mdx 5 with Astro 6.4 otherwise inherits an unset
+  // markdown.gfm and stops autolinking bare URLs in .mdx posts.
+  integrations: [mdx({ gfm: true })],
 });
